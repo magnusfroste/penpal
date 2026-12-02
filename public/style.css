@@ -84,7 +84,9 @@ button, input { font: inherit; color: inherit; }
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 12px;
-  height: 60px; padding: 0 max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right));
+  /* Skolappar's home button (Kotten) always sits at the top left: the bar is as tall as its
+     80 x 80 px corner (inside the safe area) and starts to the right of it. */
+  height: calc(80px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 calc(88px + env(safe-area-inset-left));
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
@@ -116,14 +118,14 @@ button, input { font: inherit; color: inherit; }
 .nav-main[aria-current] .nav-icon { background: linear-gradient(135deg, #3b82f6, #2563eb 55%, #1d4ed8); }
 
 @media (min-width: 900px) {
-  .nav { top: 0; bottom: auto; left: 50%; right: auto; transform: translateX(-50%); height: 60px; padding: 0; background: none; border: 0; box-shadow: none; gap: 4px; align-items: center; }
+  .nav { top: env(safe-area-inset-top); bottom: auto; left: 50%; right: auto; transform: translateX(-50%); height: 80px; padding: 0; background: none; border: 0; box-shadow: none; gap: 4px; align-items: center; }
   .nav-item { flex: none; flex-direction: row; gap: 6px; min-height: 44px; padding: 0 14px 0 8px; font-size: .92rem; }
   .nav-icon, .nav-main .nav-icon { width: 34px; height: 34px; margin: 0; border: 0; border-radius: 11px; box-shadow: none; background: none; color: inherit; }
   .nav-item[aria-current] { background: var(--primary-soft); }
   .nav-item[aria-current] .nav-icon, .nav-main[aria-current] .nav-icon { background: none; }
   .nav-main { color: var(--primary); }
   .signed-in .main { padding-bottom: 56px; }
-  .topbar { padding: 0 24px; }
+  .topbar { padding-right: 24px; }
 }
 
 /* ---------------------------------------------------------------- pieces */
