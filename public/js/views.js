@@ -437,5 +437,6 @@ export function adultsView(ctx) {
       error,
       del) : null,
     user ? h('button', { class: 'btn btn-soft btn-wide', type: 'button', onClick: () => ctx.signOut() }, icon('logout'), 'Logga ut')
-      : h('a', { class: 'btn btn-soft btn-wide', href: '#/' }, icon('arrow-left'), 'Tillbaka'));
+      : h('a', { class: 'btn btn-soft btn-wide', href: '#/' }, icon('arrow-left'), 'Tillbaka'),
+    h('p', { class: 'foot-link' }, h('a', { href: 'https://www.skolappar.org/app/penpal' }, 'Mer om appen på Skolappar')));
 }
